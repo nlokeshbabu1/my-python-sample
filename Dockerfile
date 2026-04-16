@@ -1,16 +1,6 @@
-FROM python:3.10
+# Create non-root user and group
+RUN groupadd --gid 1000 appgroup && \
+    useradd --uid 1000 --gid appgroup --shell /bin/bash --create-home appuser
 
-WORKDIR /app
-
-COPY app.py .
-
-COPY template/* .
-
-COPY requirement.txt .
-
-
-RUN pip install -r requirement.txt
-
-EXPOSE 5000
-
-CMD [ "python3" , "app.py" ]
+# Switch to non-root user
+USER appuser
